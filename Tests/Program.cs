@@ -1,5 +1,6 @@
 using System.Text.Json;
 void Check(bool ok,string name){if(!ok)throw new Exception(name);Console.WriteLine("PASS "+name);}
+if(args.Length==2 && args[0]=="--read"){var old=Sessions.Read(args[1]);Console.WriteLine(string.Join(", ",old.Reports.Select(r=>$"{r.Count} rows / {r.Units} units")));return;}
 bool mpi=args.Contains("--mpi");
 Orders sample=Orders.Load("Samples/orders.csv");
 Check(sample.Rows.SequenceEqual(Orders.Generate(8).Rows),"sample CSV");
@@ -33,7 +34,7 @@ try{
   }
   var dir=Exports.Save(s,"Build");
   Check(File.ReadAllLines(Path.Combine(dir,"Measurements.csv")).Length==1+s.Reports.Sum(r=>r.Runs.Count)*cfg.Repeats,"raw export count");
-  Check(JsonSerializer.Deserialize<Session>(File.ReadAllText(Path.Combine(dir,"Session.json"))).Reports.Last().Units==s.Reports.Last().Units,"history");
+  Check(Sessions.Read(Path.Combine(dir,"Session.json")).Reports.Last().Units==s.Reports.Last().Units,"history");
   Check(File.ReadAllText(Path.Combine(dir,"Report.html")).Contains("Lowest observed"),"printable HTML");
   File.WriteAllText($"Build/ui{cfg.N}{cfg.Lab}.json",JsonSerializer.Serialize(s));
  }
