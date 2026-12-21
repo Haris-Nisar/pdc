@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DataFlow | Benchmark Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff4f2;color:#133932;font:16px/1.5 system-ui}header{background:#103832;color:white;padding:22px 6%;font-size:21px}b{color:#68e4bc}main{margin:36px auto;width:min(1100px,92%)}h1{font-size:clamp(27px,4vw,44px);letter-spacing:-.04em;margin:0}p{color:#46675e}section{padding:22px;background:white;margin:16px 0;border-radius:14px;overflow:auto}button,select,a{font:inherit;padding:10px 16px;border:1px solid #bad2cb;background:white;color:#16483e;border-radius:8px}button{background:#006b56;color:white;cursor:pointer}button:disabled{opacity:.55}form{display:flex;align-items:center;flex-wrap:wrap;gap:12px}table{border-collapse:collapse;width:100%;white-space:nowrap}td,th{text-align:right;padding:12px;border-bottom:1px solid #e2ece8}td:first-child,th:first-child{text-align:left}i{display:block;background:#09957b;height:6px;border-radius:6px;margin-top:6px}h2{margin:0 0 10px;font-size:20px}output{display:block;margin-top:16px}a{display:inline-block;text-decoration:none}input{max-width:100%}
+</style>
+<header><b>DataFlow</b> &nbsp; / &nbsp; Benchmark Lab</header><main>
+<h1>E-commerce sales analysis</h1><p>Compare sequential C#, static and dynamic TPL, and MPI on one host. Each test uses 25 samples and compares 2 and 4 workers.</p>
+<section><form><select aria-label="Dataset" id="size"><option value="8">8 sample orders</option><option value="10000">10,000 rows</option><option value="100000">100,000 rows</option><option value="1000000">1,000,000 rows</option><option value="0">Import CSV</option></select><input id="file" type="file" hidden accept=".csv"><button>Run comparison</button></form>
+<output aria-live="polite">Choose a dataset to start. Use synthetic data only.</output></section>
+<div id="results"></div>
+</main><script>
+const $=s=>document.querySelector(s),size=$('#size'),file=$('#file'),out=$('output'),panel=$('#results');
+let url;
+size.onchange=()=>{file.hidden=size.value!=='0';file.required=!file.hidden};
+function table(title,columns,rows){
+ const box=document.createElement('section'),h=document.createElement('h2'),t=document.createElement('table');
+ h.textContent=title;box.append(h,t);panel.append(box);
+ for(const [i,values] of [columns,...rows].entries()){
+ const tr=t.insertRow();for(const v of values){const c=document.createElement(i?'td':'th');c.textContent=v;tr.append(c)}}
+ return t
+}
+$('form').onsubmit=async e=>{
+ e.preventDefault();panel.replaceChildren();if(url)URL.revokeObjectURL(url);
+ const n=size.value,body=n==='0'?file.files[0]:null;
+ if(body?.size>16777216){out.textContent='CSV must be 16 MiB or smaller.';return}
+ const controls=[...e.target.elements];controls.forEach(c=>c.disabled=true);out.textContent='Benchmark running… Waiting for all seven configurations.';
+ try{
+ const response=await fetch('/benchmark/'+n,{method:'POST',body,headers:{'X-DataFlow':'1'}});
+ if(!response.ok)throw Error(await response.text()||'Benchmark failed.');
+ const data=await response.json(),r=data.Reports[0],runs=r.Runs;
+ out.textContent='Totals match · '+r.Count.toLocaleString()+' rows · PKR '+r.Sales.toLocaleString()+' · '+r.Units.toLocaleString()+' units';
+ const t=table('Execution time · shorter is faster',['Method','Median (ms)','Speedup','Efficiency','Rows per worker'],runs.map(m=>{
+ const speed=runs[0].Median/m.Median;
+ return [m.Label,m.Median.toFixed(6),speed.toFixed(3)+'×',(100*speed/m.Workers).toFixed(2)+'%',m.Counts.join(' / ')]}));
+ const max=Math.max(...runs.map(m=>m.Median));
+ runs.forEach((m,i)=>{const bar=document.createElement('i');bar.style.width=100*m.Median/max+'%';t.rows[i+1].cells[1].append(bar)});
+ table('Products',['Name','Units sold'],r.Products.map((p,i)=>[p,r.Values[r.Cities.length+i]]));
+ table('Cities',['City','Sales (PKR)'],r.Cities.map((p,i)=>[p,(r.Values[i]/100).toFixed(2)]));
+ const a=document.createElement('a');url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.href=url;a.download='Session.json';a.textContent='Save session for desktop';panel.append(a);
+ }catch(err){out.textContent=err.message}finally{controls.forEach(c=>c.disabled=false)}
+};
+</script></html>
