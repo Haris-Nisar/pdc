@@ -10,3 +10,4 @@ Build/
 *.dll
 *.pdb
 .vscode/
+!vendor/WebView2/*.dll

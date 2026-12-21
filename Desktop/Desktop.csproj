@@ -1,7 +1,20 @@
 <Project Sdk="Microsoft.NET.Sdk">
-<PropertyGroup><TargetFramework>net8.0-windows</TargetFramework><UseWPF>true</UseWPF><AssemblyName>DataFlow</AssemblyName><OutputType>WinExe</OutputType><EnableWindowsTargeting>true</EnableWindowsTargeting><ImplicitUsings>enable</ImplicitUsings></PropertyGroup>
-<ItemGroup><ProjectReference Include="../Core/Core.csproj" /></ItemGroup>
-<ItemGroup>
-  <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
-</ItemGroup>
-<ItemGroup><EmbeddedResource Include="Lab.html" LogicalName="Lab.html"/></ItemGroup></Project>
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>DataFlow</AssemblyName>
+    <OutputType>WinExe</OutputType>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Core/Core.csproj" />
+    <EmbeddedResource Include="Lab.html" LogicalName="Lab.html"/>
+    <!-- Pinned Windows x64 files from Microsoft.Web.WebView2 1.0.2903.40. -->
+    <Reference Include="Microsoft.Web.WebView2.Core" HintPath="../vendor/WebView2/Microsoft.Web.WebView2.Core.dll" Private="true" />
+    <Reference Include="Microsoft.Web.WebView2.Wpf" HintPath="../vendor/WebView2/Microsoft.Web.WebView2.Wpf.dll" Private="true" />
+    <Content Include="../vendor/WebView2/WebView2Loader.dll" Link="WebView2Loader.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../vendor/WebView2/*.txt" Link="WebView2Notices/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
