@@ -1,0 +1,12 @@
+bin/
+obj/
+Build/
+.vs/
+*.user
+*.suo
+.env*
+*.zip
+*.exe
+*.dll
+*.pdb
+.vscode/

@@ -1,0 +1,131 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{--bg:#f1f5f4;--paper:#fff;--ink:#122f31;--muted:#516967;--line:#dbe5e1;--accent:#00725f;--wash:#e1f6ed;--track:#edf2f2;--purple:#7358be;--blue:#3374ab;--orange:#b6602e;margin:0;background:var(--bg);color:var(--ink);font:14px 'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums}
+body.dark{--bg:#101a1f;--paper:#19292f;--ink:#e4f3f1;--muted:#adc5c5;--line:#32464c;--accent:#53d9b8;--wash:#173d38;--track:#2c4147;--purple:#bea0ff;--blue:#73b9ef;--orange:#ffae6d;color-scheme:dark}
+header{background:#102f32;color:white}.row,.strip,.pair,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.strip,main{max-width:1440px;margin:auto;padding:0 3%}.strip{height:64px;gap:22px}.brand{font-size:22px;font-weight:700;letter-spacing:-.8px;display:flex;align-items:center;gap:10px}.logo{width:32px}.sp{flex:1}.mono,small,label{font:600 11px Consolas,monospace;letter-spacing:.65px;text-transform:uppercase;color:var(--muted)}header small{color:#9bd7c9}.strip button{background:#20474a;color:#eafffa;border-color:#3b6060;padding:7px 13px}h1,h2,h3,p{margin:0}h1{font-size:28px;letter-spacing:-1px}h2{font-size:17px;letter-spacing:-.3px}h3{font-size:14px}p{line-height:1.55;color:var(--muted);font-size:13px}.heading{margin:23px 0 18px}.pair{justify-content:space-between}.tag{padding:6px 10px;color:var(--accent);background:var(--wash);border-radius:8px;font-size:12px;font-weight:600}button,select{border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:600 13px 'Segoe UI',Arial;cursor:pointer;padding:10px 14px;min-height:36px}button:hover,select:hover{border-color:var(--accent)}button:disabled,select:disabled{opacity:.48;cursor:default}.primary{background:#00725f;color:white;border-color:#00725f}.primary:hover{background:#035849}.accent{background:var(--wash);color:var(--accent);border-color:var(--wash)}section,article{background:var(--paper);border:1px solid var(--line);padding:18px 20px;border-radius:13px;min-width:0}.controls{gap:10px;align-items:end}.controls label{flex:1;min-width:97px}.controls label:first-child{flex:1.45;min-width:148px}select{display:block;width:100%;margin-top:7px;padding:9px}.opts{padding-top:15px;gap:18px}.opts label{display:flex;align-items:center;gap:6px;cursor:pointer;font:600 13px 'Segoe UI',Arial;text-transform:none;letter-spacing:0}input{accent-color:#00866d;width:16px;height:16px;margin:0}.notice{margin:12px 2px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}.notice.bad{color:var(--orange)}.cards,.grid{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:15px}.cards article{padding:16px 18px}.number{font-size:clamp(17px,1.95vw,27px);font-weight:650;letter-spacing:-.8px;line-height:1.22;margin-top:9px;overflow-wrap:anywhere}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.wide{grid-template-columns:1.25fr 1fr}nav{border-bottom:1px solid var(--line);gap:19px;margin-bottom:16px}nav button{border:none;background:none;color:var(--muted);border-bottom:3px solid transparent;border-radius:0;padding:12px 3px}nav button.active{color:var(--accent);border-color:var(--accent)}.bar{height:9px;background:var(--track);border-radius:9px;overflow:hidden;margin-top:7px}.bar i{display:block;height:100%;border-radius:9px;background:var(--accent)}.bars{max-height:390px;overflow:auto;padding-right:4px}.bars .pair{margin-top:17px;gap:5px;font-size:13px;overflow-wrap:anywhere}.bars b{font-weight:600}.panel{margin-bottom:15px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:12px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}td:first-child,th:first-child{text-align:left}th{color:var(--muted);font-weight:600}.callout{background:var(--wash);color:var(--accent);padding:14px;border-radius:10px;line-height:1.5;margin:14px 0}.micro{font-size:12px;color:var(--muted)}footer{padding:12px 0 28px}.pipeline{display:flex;align-items:center;margin:22px 0;gap:6px}.node{padding:17px 4px;border:1px solid var(--line);text-align:center;border-radius:10px;flex:1;font-weight:600}.node.on{background:var(--wash);border-color:var(--accent);color:var(--accent)}.node em{display:block;font:12px Consolas;margin-top:6px}.link{height:2px;flex:.24;background:var(--line)}.motion .link{background:repeating-linear-gradient(90deg,var(--accent) 0 7px,transparent 7px 12px);animation:move .6s infinite linear}@keyframes move{to{background-position:24px 0}}.logs{max-height:240px;overflow:auto;font:12px/1.7 Consolas,monospace}.logs div{padding:3px;border-bottom:1px solid var(--line)}.hist{border-bottom:1px solid var(--line);padding:13px 0;overflow-wrap:anywhere}.dataset{max-width:210px;margin:0}.busy{animation:pulse 1s infinite alternate}@keyframes pulse{to{opacity:.5}}[hidden]{display:none!important}#stop{color:var(--orange)}@media(max-width:960px){.controls button{padding:9px}.strip{gap:12px}.grid.wide{grid-template-columns:1fr}nav{gap:12px}section{padding:15px}.cards article{padding:13px}.notice{font-size:12px}}
+</style>
+<header><div class="strip"><div class="brand"><svg class="logo" viewBox="0 0 36 36"><path fill="#67e9bd" d="M1 5h21l6 6H7zm0 10h28l6 6H7zm0 10h20l-6 6H7z"/></svg>DataFlow <small>V2</small></div><div class="sp"></div><small id="cpu" title="Desktop host only, excluding MPI and browser subprocesses">Host CPU —</small><small id="ram">RAM —</small><button id="theme">Dark mode</button></div></header>
+<main>
+<div class="pair heading"><div><h1>Benchmark Lab</h1><p>Compare sequential, threaded and MPI sales processing.</p></div><div class="row"><button id="open" hidden>Open folder</button><button id="export" disabled>↓ &nbsp; Export results</button></div></div>
+<section><div class="row controls">
+<label>Dataset<select id="size"><option value="8">8 sample orders</option><option value="10000">10,000 orders</option><option value="100000">100,000 orders</option><option value="1000000">1,000,000 orders</option></select></label>
+<button id="import">Import CSV</button>
+<label>Workers<select id="workers"><option value="0">2 + 4</option><option>2</option><option>4</option></select></label>
+<label>Samples<select id="rep"><option>20</option><option selected>25</option><option>30</option></select></label>
+<button id="run" class="accent">Run selected</button><button id="lab" class="primary">Run full lab</button><button id="stop" hidden>Cancel</button></div>
+<div class="row opts"><label><input type="checkbox" id="mpi" checked>Include MPI</label><label><input type="checkbox" id="dyn" checked>Dynamic TPL</label><span class="sp"></span><p>Full lab &nbsp;·&nbsp; 10K, 100K &amp; 1M &nbsp;·&nbsp; 2 + 4 workers &nbsp;·&nbsp; Auto-export</p></div></section>
+<div class="pair"><div id="status" class="notice" role="status">Ready</div><select id="pick" class="dataset" aria-label="View measured dataset" hidden></select></div>
+<div id="metrics" class="cards"></div>
+<nav id="nav"></nav><div id="content"></div>
+<footer class="micro">DataFlow V2 &nbsp; / &nbsp; Single-host experiment &nbsp; · &nbsp; CPU and RAM cover the desktop host only. All times are measured locally.</footer></main>
+<script>
+const $=id=>document.getElementById(id),msg=(cmd,data={})=>window.chrome.webview.postMessage({cmd,...data}),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),num=n=>n.toLocaleString('en-US'),ms=n=>n.toFixed(6),med=a=>{a=a.slice().sort((a,b)=>a-b);return(a[Math.floor(a.length/2)]+a[Math.floor((a.length-1)/2)])/2}
+const tabs=['Sales overview','Performance','Scalability','Worker activity','History']
+let tab=0,session=null,busy=false,logs=[],historyRows=[],counts=[],stage='',lastText='',dataset='',replay=0
+const controls=['size','workers','rep','mpi','dyn'],opt=()=>({N:+$('size').value,W:+$('workers').value,Dynamic:$('dyn').checked,Mpi:$('mpi').checked,Repeats:+$('rep').value})
+function status(t,error=false){$('status').textContent=t;$('status').className='notice'+(error?' bad':'')+(busy?' busy':'')}
+function lock(t){
+ busy=t;[...controls,'import','run','lab'].forEach(x=>$(x).disabled=t)
+ $('stop').hidden=!t;$('export').disabled=t||!session
+}
+function reset(){
+ clearInterval(replay);replay=0;session=null;logs=[];counts=[];dataset=stage=lastText='';$('metrics').innerHTML='';$('pick').hidden=true;$('open').hidden=true;$('export').disabled=true
+}
+function changed(){reset();msg('invalidate');status('Settings changed. Run a new comparison to enable export.');render()}
+controls.forEach(x=>$(x).onchange=changed)
+$('theme').onclick=()=>{let d=document.body.classList.toggle('dark');$('theme').textContent=d?'Light mode':'Dark mode'}
+$('export').onclick=()=>session&&!busy&&msg('export');$('open').onclick=()=>msg('open')
+$('import').onclick=()=>{reset();lock(true);render();status('Choose a CSV file…');msg('import')}
+$('stop').onclick=()=>{msg('stop');status('Cancelling…')}
+function start(lab){
+ if(lab)$('workers').value='0'
+ reset();lock(true);tab=3;status('Preparing orders…');render();msg('run',{settings:{...opt(),Lab:lab}})
+}
+$('run').onclick=()=>start(false);$('lab').onclick=()=>start(true)
+$('pick').onchange=()=>{summary();render()}
+const current=()=>session?.Reports[+$('pick').value||0]
+function summary(){
+ const r=current();if(!r)return
+ const u=r.Values.slice(r.Cities.length),max=Math.max(...u),best=r.Products[u.indexOf(max)]
+ $('metrics').innerHTML=[['Sales · PKR',num(r.Sales)],['Distinct products',num(r.Products.length)],['Units sold',num(r.Units)],['Top product · units',best+' · '+num(max)+(u.filter(v=>v===max).length>1?' (tie)':'')]].map(([t,v])=>'<article><small>'+t+'</small><div class="number">'+esc(v)+'</div></article>').join('')
+}
+function color(m){return m.Mode==='MPI'?'var(--purple)':m.Mode==='Sequential'?'var(--blue)':m.Mode.includes('dynamic')?'var(--orange)':'var(--accent)'}
+function bars(title,unit,a,cap=false){
+ let max=Math.max(1e-12,...a.map(x=>x[1]))
+ return '<section><div class="pair"><h2>'+title+'</h2><small>'+unit+'</small></div><div class="bars">'+a.map(([label,v,text,c])=>'<div class="pair"><span>'+esc(label)+'</span><b>'+esc(text??num(v))+'</b></div><div class="bar"><i style="width:'+100*v/max+'%;background:'+(c||'var(--accent)')+'"></i></div>').join('')+'</div></section>'
+}
+function table(head,rows){return '<div class="scroll"><table><thead><tr>'+head.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+function sales(r){
+ const pairs=(a,i)=>a.map((t,k)=>[t,r.Values[i+k]/(i?1:100)]).sort((a,b)=>b[1]-a[1])
+ return '<div class="grid">'+bars('Products','Units sold',pairs(r.Products,r.Cities.length))+bars('City sales','PKR',pairs(r.Cities,0))+'</div>'+advice(r)
+}
+function advice(r){
+ let [a,b]=r.Runs.slice().sort((a,b)=>a.Median-b.Median)
+ let close=b.Median-a.Median<=a.Mad+b.Mad
+ return '<div class="callout"><b>'+num(r.Count)+' rows · '+esc(a.Label)+' had the lowest median ('+ms(a.Median)+' ms).</b> '+(r.Count===8?'Use the sample to verify totals. Run the full lab for performance comparisons.':close?'The gap fits within the combined median deviations. Repeat before choosing a winner.':'Use this configuration for similar inputs and repeat to check stability.')+'</div>'
+}
+function performanceView(r){
+ let v=r.Runs,s=m=>m.Median?v[0].Median/m.Median:0
+ let mpi=v.filter(m=>m.Mode==='MPI')
+ return advice(r)+'<section class="panel">'+table(['Mode · workers','Median ms','MAD ms','Speedup','Efficiency','Batch'],v.map(m=>[m.Label,ms(m.Median),ms(m.Mad),s(m).toFixed(3)+'×',(s(m)*100/m.Workers).toFixed(2)+'%',m.Batch]))+'<p>MAD measures typical variation around the median. A batch repeats the same job, then divides elapsed time by the number of operations.</p></section><div class="grid">'+bars('Execution time','ms • lower is better',v.map(m=>[m.Label,m.Median,ms(m.Median),color(m)]))+bars('Speedup','× sequential',v.map(m=>[m.Label,s(m),s(m).toFixed(3)+'×',color(m)]))+bars('Efficiency','speedup / workers',v.map(m=>[m.Label,100*s(m)/m.Workers,(100*s(m)/m.Workers).toFixed(2)+'%',color(m)]))+
+ (mpi.length?'<section><h2>MPI phases · ms</h2>'+table(['Ranks','Scatter','Map','Reduce','Comm.'],mpi.map(m=>[m.Workers,...['Scatter','Compute','Reduce','Comm'].map(k=>ms(med(m.Samples.map(t=>k==='Comm'?t.Scatter+t.Reduce:t[k]))))]))+'<p>Rank 0 medians. Communication includes scatter and reduction, including waiting. Phase medians may not sum to the total median.</p></section>':'')+'</div>'
+}
+function scaling(){
+ const a=session.Reports
+ let rows=a.map(r=>[num(r.Count),...r.Runs.map(m=>ms(m.Median))])
+ return '<section class="panel"><h2>Scalability · median ms</h2>'+table(['Rows',...a[0].Runs.map(m=>m.Label)],rows)+'<p>Compare workers at a fixed size, then read down each column to see how time changes as input grows.</p></section>'+a.map(r=>'<div class="panel">'+bars(num(r.Count)+' rows','speedup vs 1 worker',r.Runs.map(m=>[m.Label,r.Runs[0].Median/(m.Median||Infinity),(r.Runs[0].Median/(m.Median||Infinity)).toFixed(2)+'×',color(m)]))+advice(r)+'</div>').join('')
+}
+function activity(){
+ const phases=['Input','Split','Map','Join','Reduce','Verify']
+ const labels=['Orders','Partition','Local bins','Wait','Merge','Compare']
+ return '<section class="panel"><div class="pair"><h2>MapReduce pipeline</h2><span class="tag">'+esc(dataset||'Diagnostic pass')+'</span><button id="replay" '+(!logs.length||busy?'disabled':'')+'>Replay trace</button></div><div class="pipeline '+(busy||replay?'motion':'')+'">'+phases.map((n,i)=>'<div class="node '+(n===stage?'on':'')+'">'+n+'<em>'+labels[i]+'</em></div>').join('<div class="link"></div>')+'</div><p>'+esc(lastText||'Start a comparison for live activity.')+'</p></section><div class="grid">'+bars('Rows by partition','Diagnostic pass',counts.map((v,i)=>['Worker '+(i+1),v]))+'<section><h2>Event log</h2><div class="logs">'+logs.slice(-60).reverse().map(x=>'<div>'+esc(x.Stage+' · '+x.Text)+'</div>').join('')+'</div></section></div><p>Activity is collected outside the timed batches. Dynamic workers claim chunks as they become free. MPI counts represent ranks, and join happens inside the collective reduction. Replay slows down recorded stages for teaching.</p>'
+}
+function historyView(){
+ return '<section><h2>Recent experiments</h2>'+(!historyRows.length?'<p>Runs are saved on this computer.</p>':'')+historyRows.map((r,i)=>'<div class="pair hist"><div>'+esc(r.file.replace('.json',''))+'<p>'+esc(r.date)+'</p></div><button data-index="'+i+'" '+(busy?'disabled':'')+'>View results</button></div>').join('')+'</section>'
+}
+function render(){
+ $('nav').innerHTML=tabs.map((x,i)=>'<button class="'+(i===tab?'active':'')+'" data-tab="'+i+'">'+x+'</button>').join('')
+ let r=current()
+ $('content').innerHTML=tab===4?historyView():tab===3?activity():!r?'<section><h2>'+(busy?'Experiment running':'No active result')+'</h2><p>Run selected for one dataset or use Run full lab for all three sizes.</p></section>':tab===0?sales(r):tab===1?performanceView(r):scaling()
+}
+$('nav').onclick=e=>{if(e.target.dataset.tab!==undefined){tab=+e.target.dataset.tab;render()}}
+$('content').onclick=e=>{
+ if(e.target.dataset.index!==undefined&&!busy){reset();msg('recall',{file:historyRows[+e.target.dataset.index].file})}
+ if(e.target.id==='replay'&&logs.length&&!busy){
+  clearInterval(replay);let i=0
+  const events=logs.filter((x,j)=>!j||x.Stage!==logs[j-1].Stage||x.Counts?.length!==logs[j-1].Counts?.length)
+  replay=setInterval(()=>{let x=events[i++];stage=x.Stage;lastText=x.Text;if(x.Stage==='Input')dataset=x.Text;counts=x.Counts||counts;if(i===events.length){clearInterval(replay);replay=0}if(tab===3)render()},380)
+ }
+}
+function receive({kind,data:d}){
+ if(kind==='meter'){$('cpu').textContent='Host CPU '+d.cpu.toFixed(1)+'%';$('ram').textContent='RAM '+d.ram+' MB';return}
+ if(kind==='history'){historyRows=d;if(tab===4)render();return}
+ if(kind==='progress'){
+  if(!busy)return
+  logs.push(d);stage=d.Stage;lastText=d.Text
+  if(stage==='Input'){dataset=d.Text;counts=[]}
+  if(d.Counts)counts=d.Counts
+  if(!window.scheduled){window.scheduled=true;setTimeout(()=>{window.scheduled=false;if(busy){status(dataset+'  /  '+lastText);if(tab===3)render()}},120)}
+  return
+ }
+ lock(false)
+ if(kind==='imported'){
+  if($('size').options.length===4)$('size').add(new Option('CSV','0'))
+  $('size').options[4].text=d.Name+' · '+num(d.Count);$('size').value='0';start(false);return
+ }
+ if(kind==='error'){status(d,true);render();return}
+ if(kind==='dismiss'){status('Import cancelled. Run a comparison when ready.');render();return}
+ if(kind==='saved'){$('open').hidden=false;status('Saved in '+d);return}
+ if(kind==='done'){
+  session=d.session;lock(false);$('rep').value=session.Settings.Repeats;$('mpi').checked=session.Settings.Mpi;$('dyn').checked=session.Settings.Dynamic;$('workers').value=session.Settings.Lab?0:session.Settings.W;if(d.history&&session.Settings.N!==0&&!session.Settings.Lab)$('size').value=session.Settings.N
+  $('pick').innerHTML=session.Reports.map((r,i)=>'<option value="'+i+'">'+num(r.Count)+' orders</option>').join('')
+  $('pick').hidden=session.Reports.length===1;$('pick').value=String(session.Reports.length-1)
+  $('open').hidden=!d.path;const r=current()
+  status((d.history?'History · ':'')+'✓ Totals match   /   '+(session.Settings.Lab?'Full lab':r.Name+' · '+num(r.Count)+' rows')+'   /   '+session.Settings.Repeats+' measured samples   /   '+r.Runs.length+' configurations'+(d.path?'  ·  Saved in '+d.path:'')+' '+(d.warning||''))
+  tab=session.Settings.Lab?2:0;summary();render()
+ }
+}
+window.chrome.webview.addEventListener('message',e=>receive(e.data))
+render();msg('hello')
+$('mpi').checked=/*AUTOMPI*/false;start(false); // First run works even without MS-MPI.
+</script></html>
